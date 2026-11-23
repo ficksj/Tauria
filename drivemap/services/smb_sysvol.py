@@ -77,7 +77,15 @@ class SmbSysvolClient:
             return None
         except OSError as exc:
             # smbprotocol raises SMBOSError with winerror=2/3 when file or parent folder is absent.
-            if getattr(exc, "winerror", None) in (2, 3) or "STATUS_OBJECT_NAME_NOT_FOUND" in str(exc) or "STATUS_OBJECT_PATH_NOT_FOUND" in str(exc):
+            err_str = str(exc).lower()
+            if (
+                getattr(exc, "winerror", None) in (2, 3)
+                or getattr(exc, "errno", None) == 2
+                or "0xc000003a" in err_str
+                or "0xc0000034" in err_str
+                or "status_object_name_not_found" in err_str
+                or "status_object_path_not_found" in err_str
+            ):
                 return None
             raise
 
