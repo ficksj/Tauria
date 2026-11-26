@@ -109,8 +109,8 @@ async def init_drivemap_module(dp: Optional[Dispatcher] = None) -> Router:
         dry_run=settings.dry_run,
     )
     acl_client = SmbAclClient(
-        username=settings.ad_user,
-        password=settings.ad_password,
+        username=settings.smb_acl_user or settings.ad_user,
+        password=settings.smb_acl_password or settings.ad_password,
         domain=settings.ad_domain,
     )
     access_engine = ShareAccessEngine(

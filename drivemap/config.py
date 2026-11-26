@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     ad_ca_bundle: str = "/etc/ssl/certs/ca-certificates.crt"
     ad_user: str = ""
     ad_password: str = ""
+    smb_acl_user: str = ""
+    smb_acl_password: str = ""
 
     sysvol_host: str = "192.168.201.15"
     sysvol_share: str = "SYSVOL"
